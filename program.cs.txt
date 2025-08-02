@@ -1,0 +1,24 @@
+var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+
+// Instancia banco
+Banco banco = new Banco();
+
+// Rota "/"
+app.MapGet("/", () => "LH Pets - Protótipo 1");
+
+// Rota "/index" - retorna o arquivo index.html da pasta wwwroot
+app.UseStaticFiles();
+app.MapGet("/index", async context =>
+{
+    context.Response.ContentType = "text/html";
+    await context.Response.SendFileAsync("wwwroot/index.html");
+});
+
+// Rota "/listaClientes" - retorna lista de clientes em JSON
+app.MapGet("/listaClientes", () =>
+{
+    return banco.Clientes;
+});
+
+app.Run();

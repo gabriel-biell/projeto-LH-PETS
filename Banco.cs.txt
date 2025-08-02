@@ -1,0 +1,22 @@
+using System.Collections.Generic;
+
+public class Cliente
+{
+    public int Id { get; set; }
+    public string Nome { get; set; }
+}
+
+public class Banco
+{
+    public List<Cliente> Clientes { get; set; }
+
+    public Banco()
+    {
+        Clientes = new List<Cliente>()
+        {
+            new Cliente { Id = 1, Nome = "Gabriel" },
+            new Cliente { Id = 2, Nome = "Ana" },
+            new Cliente { Id = 3, Nome = "Carlos" }
+        };
+    }
+}
